@@ -8,6 +8,10 @@ This project demonstrates full-stack web development using ASP.NET Core and clou
 
 ---
 
+🌐 Live Demo
+
+https://smarttaskmanagement-ghh9akbfcxd6fpct.eastasia-01.azurewebsites.net/
+
 ## Features
 
 - User Registration and Login
