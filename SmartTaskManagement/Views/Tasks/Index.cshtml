@@ -1,0 +1,101 @@
+﻿@model List<SmartTaskManagement.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "My Tasks";
+}
+
+<h2>My Tasks</h2>
+<form asp-action="Index" method="get" class="row mb-3">
+
+    <div class="col-md-4">
+        <input type="text"
+               name="searchText"
+               value="@ViewBag.SearchText"
+               class="form-control"
+               placeholder="Search by title" />
+    </div>
+
+    <div class="col-md-3">
+        <select name="status"
+                class="form-select">
+
+            <option value="">All Statuses</option>
+
+            <option value="New"
+                    selected="@(ViewBag.Status == "New")">
+                New
+            </option>
+
+            <option value="In Progress"
+                    selected="@(ViewBag.Status == "In Progress")">
+                In Progress
+            </option>
+
+            <option value="Completed"
+                    selected="@(ViewBag.Status == "Completed")">
+                Completed
+            </option>
+
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit"
+                class="btn btn-primary">
+            Search
+        </button>
+    </div>
+
+</form>
+
+<a class="btn btn-primary mb-3" asp-action="Create">+ Create New Task</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Due Date</th>
+            <th>Actions</th>
+            <th>Attachment</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.title</td>
+                <td>@item.priority</td>
+                <td>@item.status</td>
+                <td>@item.dueDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@item.id"
+                       class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@item.id"
+                       class="btn btn-sm btn-danger">
+                        Delete
+                    </a>
+                    @* <a asp-action="ViewAttachment"
+                       asp-route-id="@item.id"
+                       target="_blank">
+                        View File
+                    </a> *@
+                </td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.AttachmentSasUrl))
+                    {
+                        <a href="@item.AttachmentSasUrl" target="_blank">
+                            View File
+                        </a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,60 @@
+﻿@model SmartTaskManagement.Models.TaskItem
+
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<h2>Edit Task</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="id" />
+    <input type="hidden" asp-for="userId" />
+
+    <div class="mb-3">
+        <label>Title</label>
+        <input asp-for="title" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Description</label>
+        <textarea asp-for="description" class="form-control"></textarea>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Replace Attachment</label>
+        <input type="file" name="attachment" class="form-control" />
+    </div>
+    @if (!string.IsNullOrEmpty(Model.attachmentUrl))
+    {
+        <div class="mb-3">
+            <a href="@Model.attachmentUrl" target="_blank">
+                View Current Attachment
+            </a>
+        </div>
+    }
+    <div class="mb-3">
+        <label>Priority</label>
+        <select asp-for="priority" class="form-select">
+            <option>Low</option>
+            <option>Medium</option>
+            <option>High</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Status</label>
+        <select asp-for="status" class="form-select">
+            <option>New</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Due Date</label>
+        <input asp-for="dueDate" type="date" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Update</button>
+
+</form>
